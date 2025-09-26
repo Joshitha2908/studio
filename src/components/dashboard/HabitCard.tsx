@@ -1,11 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { AlarmClock, Flame } from 'lucide-react';
+import { AlarmClock, Flame, Check } from 'lucide-react';
 import type { Habit } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
+import { Button } from '@/components/ui/button';
 import {
   calculateCurrentStreak,
   isHabitCompletedToday,
@@ -46,19 +46,24 @@ export default function HabitCard({
             animate={{ scale: isCompleted ? 1.2 : 1 }}
             transition={{ type: 'spring', stiffness: 400, damping: 10 }}
           >
-            <Checkbox
-              id={`habit-${habit.id}`}
-              checked={isCompleted}
-              onCheckedChange={(e) => {
+            <Button
+              variant={isCompleted ? 'default' : 'outline'}
+              size="icon"
+              onClick={(e) => {
                 e.stopPropagation();
                 onToggle();
               }}
-              className="h-6 w-6 rounded-md"
+              className={cn(
+                'h-8 w-8 rounded-full',
+                isCompleted && 'bg-green-500 hover:bg-green-600'
+              )}
               aria-label={`Mark ${habit.name} as completed`}
-            />
+            >
+              <Check className="h-4 w-4" />
+            </Button>
           </motion.div>
 
-          <div className="flex-1">
+          <div className="flex-1" onClick={onSelect}>
             <p
               className={cn(
                 'font-semibold',
