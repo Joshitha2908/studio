@@ -33,7 +33,7 @@ export default function HabitList({
   onAddHabit,
 }: HabitListProps) {
   return (
-    <div className="flex flex-col space-y-3 flex-grow">
+    <div className="flex flex-1 flex-col space-y-3 overflow-hidden">
       <div className="flex items-center justify-between px-2">
         <h2 className="font-headline text-lg font-semibold tracking-tight">
           Today's Habits
@@ -64,12 +64,13 @@ export default function HabitList({
           </PopoverContent>
         </Popover>
       </div>
-      <ScrollArea className="flex-grow">
+      <ScrollArea className="flex-1">
         <div className="space-y-2 pr-2">
           {habits.length === 0 && (
             <div className="p-4 text-center text-sm text-muted-foreground">
               No habits yet. Add one to get started!
             </div>
+
           )}
           {habits.map((habit) => (
             <HabitCard

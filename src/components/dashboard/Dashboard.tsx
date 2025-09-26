@@ -81,9 +81,10 @@ export function Dashboard() {
   return (
     <div className="flex h-screen w-full flex-col bg-background text-foreground">
       <Header />
-      <main className="flex flex-1 overflow-hidden">
-        <div className="w-full max-w-md border-r border-border/50 p-4 lg:p-6 flex flex-col gap-4">
+      <main className="grid flex-1 overflow-hidden md:grid-cols-[384px_1fr]">
+        <div className="flex flex-col border-r border-border/50 p-4 lg:p-6">
           <DailyProgress habits={habits} selectedDate={selectedDate} />
+          <div className="my-4" />
           <HabitList
             habits={habits}
             selectedHabitId={selectedHabitId}
