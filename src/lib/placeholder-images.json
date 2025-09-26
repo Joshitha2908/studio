@@ -3,45 +3,45 @@
   "placeholderImages": [
     {
       "habitId": "habit-1",
-      "src": "https://picsum.photos/seed/fresh-water/600/400",
-      "alt": "A clear glass of water with a slice of lemon.",
-      "hint": "water glass"
+      "src": "https://picsum.photos/seed/water-bottle/600/400",
+      "alt": "A reusable water bottle on a table.",
+      "hint": "water bottle"
     },
     {
       "habitId": "habit-2",
-      "src": "https://picsum.photos/seed/new-skill/600/400",
-      "alt": "A person learning to paint on a canvas.",
-      "hint": "painting canvas"
+      "src": "https://picsum.photos/seed/learning/600/400",
+      "alt": "A person focused on learning a new instrument.",
+      "hint": "learning instrument"
     },
     {
       "habitId": "habit-3",
-      "src": "https://picsum.photos/seed/gym-workout/600/400",
-      "alt": "A set of weights on a rack in a gym.",
-      "hint": "gym weights"
+      "src": "https://picsum.photos/seed/fitness/600/400",
+      "alt": "Dumbbells and other workout equipment in a gym.",
+      "hint": "fitness equipment"
     },
     {
       "habitId": "habit-4",
-      "src": "https://picsum.photos/seed/morning-run/600/400",
-      "alt": "A person running on a trail during sunrise.",
-      "hint": "running sunrise"
+      "src": "https://picsum.photos/seed/yoga-mat/600/400",
+      "alt": "A yoga mat rolled out on the floor.",
+      "hint": "yoga mat"
     },
     {
       "habitId": "habit-5",
-      "src": "https://picsum.photos/seed/zen-garden/600/400",
-      "alt": "A calm zen garden with stacked stones.",
-      "hint": "zen garden"
+      "src": "https://picsum.photos/seed/mindfulness/600/400",
+      "alt": "A person meditating peacefully outdoors.",
+      "hint": "meditation outdoors"
     },
     {
       "habitId": "habit-6",
-      "src": "https://picsum.photos/seed/book-cafe/600/400",
-      "alt": "An open book on a table in a cozy cafe.",
-      "hint": "book cafe"
+      "src": "https://picsum.photos/seed/library-books/600/400",
+      "alt": "A stack of books on a shelf in a library.",
+      "hint": "library books"
     },
     {
       "habitId": "habit-7",
-      "src": "https://picsum.photos/seed/dev-setup/600/400",
-      "alt": "A clean developer setup with a laptop showing code.",
-      "hint": "laptop code"
+      "src": "https://picsum.photos/seed/programming/600/400",
+      "alt": "A monitor with lines of colorful code.",
+      "hint": "programming code"
     }
   ]
 }
