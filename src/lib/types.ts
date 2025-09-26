@@ -7,4 +7,5 @@ export interface Habit {
   description: string;
   completions: Date[];
   reminderTime?: string;
+  imageUrl?: string;
 }

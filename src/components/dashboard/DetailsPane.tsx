@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import type { Habit } from '@/lib/types';
 import CalendarHeatmap from './CalendarHeatmap';
 import { AiInsights } from './ai/AiInsights';
@@ -20,6 +21,17 @@ export function DetailsPane({ habit, onHabitUpdate }: DetailsPaneProps) {
       className="space-y-6"
     >
       <div>
+        {habit.imageUrl && (
+          <div className="mb-4 overflow-hidden rounded-lg">
+            <Image
+              src={habit.imageUrl}
+              alt={habit.name}
+              width={600}
+              height={400}
+              className="aspect-[3/2] w-full object-cover"
+            />
+          </div>
+        )}
         <h2 className="font-headline text-2xl font-bold tracking-tight">
           {habit.name}
         </h2>
