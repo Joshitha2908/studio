@@ -3,45 +3,45 @@
   "placeholderImages": [
     {
       "habitId": "habit-1",
-      "src": "https://picsum.photos/seed/water-bottle/600/400",
-      "alt": "A reusable water bottle on a table.",
-      "hint": "water bottle"
+      "src": "https://picsum.photos/seed/fresh-water/600/400",
+      "alt": "A clear glass of water with a slice of lemon.",
+      "hint": "glass water"
     },
     {
       "habitId": "habit-2",
-      "src": "https://picsum.photos/seed/learning/600/400",
-      "alt": "A person focused on learning a new instrument.",
-      "hint": "learning instrument"
+      "src": "https://picsum.photos/seed/creative-mind/600/400",
+      "alt": "A person painting on a canvas.",
+      "hint": "painting canvas"
     },
     {
       "habitId": "habit-3",
-      "src": "https://picsum.photos/seed/fitness/600/400",
-      "alt": "Dumbbells and other workout equipment in a gym.",
-      "hint": "fitness equipment"
+      "src": "https://picsum.photos/seed/modern-gym/600/400",
+      "alt": "A modern gym with various workout equipment.",
+      "hint": "gym equipment"
     },
     {
       "habitId": "habit-4",
-      "src": "https://picsum.photos/seed/yoga-mat/600/400",
-      "alt": "A yoga mat rolled out on the floor.",
-      "hint": "yoga mat"
+      "src": "https://picsum.photos/seed/morning-run/600/400",
+      "alt": "A person jogging on a path during sunrise.",
+      "hint": "jogging sunrise"
     },
     {
       "habitId": "habit-5",
-      "src": "https://picsum.photos/seed/mindfulness/600/400",
-      "alt": "A person meditating peacefully outdoors.",
-      "hint": "meditation outdoors"
+      "src": "https://picsum.photos/seed/zen-garden/600/400",
+      "alt": "A tranquil zen garden with raked sand and stones.",
+      "hint": "zen garden"
     },
     {
       "habitId": "habit-6",
-      "src": "https://picsum.photos/seed/library-books/600/400",
-      "alt": "A stack of books on a shelf in a library.",
-      "hint": "library books"
+      "src": "https://picsum.photos/seed/open-book/600/400",
+      "alt": "An open book lying on a cozy blanket.",
+      "hint": "book blanket"
     },
     {
       "habitId": "habit-7",
-      "src": "https://picsum.photos/seed/code/600/400",
-      "alt": "A monitor with lines of colorful code.",
-      "hint": "programming code"
+      "src": "https://picsum.photos/seed/dev-setup/600/400",
+      "alt": "A clean and modern developer setup with a laptop.",
+      "hint": "developer setup"
     }
   ]
 }
