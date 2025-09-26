@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Flame } from 'lucide-react';
+import { AlarmClock, Flame } from 'lucide-react';
 import type { Habit } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
@@ -67,7 +67,14 @@ export default function HabitCard({
             >
               {habit.name}
             </p>
-            <p className="text-sm text-muted-foreground">{habit.description}</p>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              {habit.reminderTime && (
+                <div className="flex items-center gap-1">
+                  <AlarmClock className="h-4 w-4" />
+                  <span>{habit.reminderTime}</span>
+                </div>
+              )}
+            </div>
           </div>
           <div className="flex items-center gap-1 text-muted-foreground">
             <Flame

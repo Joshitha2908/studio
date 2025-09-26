@@ -3,12 +3,14 @@ import type { Habit } from '@/lib/types';
 import CalendarHeatmap from './CalendarHeatmap';
 import WeeklySummaryChart from './WeeklySummaryChart';
 import { AiInsights } from './ai/AiInsights';
+import HabitSettings from './HabitSettings';
 
 interface DetailsPaneProps {
   habit: Habit;
+  onHabitUpdate: (updatedHabit: Habit) => void;
 }
 
-export function DetailsPane({ habit }: DetailsPaneProps) {
+export function DetailsPane({ habit, onHabitUpdate }: DetailsPaneProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -28,6 +30,8 @@ export function DetailsPane({ habit }: DetailsPaneProps) {
         <CalendarHeatmap habit={habit} />
         <WeeklySummaryChart habit={habit} />
       </div>
+
+      <HabitSettings habit={habit} onHabitUpdate={onHabitUpdate} />
 
       <AiInsights habit={habit} />
     </motion.div>

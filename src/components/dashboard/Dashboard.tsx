@@ -40,6 +40,14 @@ export function Dashboard() {
     );
   };
 
+  const handleHabitUpdate = (updatedHabit: Habit) => {
+    setHabits((prevHabits) =>
+      prevHabits.map((habit) =>
+        habit.id === updatedHabit.id ? updatedHabit : habit
+      )
+    );
+  };
+
   const selectedHabit =
     habits.find((habit) => habit.id === selectedHabitId) ?? null;
 
@@ -58,7 +66,11 @@ export function Dashboard() {
         <div className="flex-1 overflow-y-auto p-4 lg:p-6">
           <AnimatePresence mode="wait">
             {selectedHabit && (
-              <DetailsPane key={selectedHabit.id} habit={selectedHabit} />
+              <DetailsPane
+                key={selectedHabit.id}
+                habit={selectedHabit}
+                onHabitUpdate={handleHabitUpdate}
+              />
             )}
           </AnimatePresence>
         </div>

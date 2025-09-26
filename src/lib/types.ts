@@ -6,4 +6,5 @@ export interface Habit {
   icon: LucideIcon;
   description: string;
   completions: Date[];
+  reminderTime?: string;
 }

@@ -28,6 +28,7 @@ export const initialHabits: Habit[] = [
     name: 'Learning a new skill',
     description: '15 minutes of course work',
     icon: BrainCircuit,
+    reminderTime: '09:00',
     completions: generateCompletions([
       'x', 'x', '-', 'x', 'x', 'x', '-', 'x', 'x', 'x', 'x', 'x', 'x', '-', 'x', 'x', 'x', 'x',
     ]),
@@ -37,6 +38,7 @@ export const initialHabits: Habit[] = [
     name: 'Gym workouts',
     description: 'Strength training session',
     icon: Dumbbell,
+    reminderTime: '18:00',
     // High consistency (>90%) and long streak (>30) to trigger expansion
     completions: Array.from({ length: 35 }, (_, i) => i)
       .map((i) => (i % 8 === 0 ? '-' : 'x'))
@@ -59,6 +61,7 @@ export const initialHabits: Habit[] = [
     name: '10-minute meditation',
     description: 'Mindfulness practice',
     icon: Leaf,
+    reminderTime: '07:00',
     completions: generateCompletions([
       'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x',
     ]),
@@ -68,6 +71,7 @@ export const initialHabits: Habit[] = [
     name: 'Reading 20 pages',
     description: 'Expand your knowledge',
     icon: BookOpen,
+    reminderTime: '21:00',
     // Low consistency (<70%) to trigger adaptive feedback
     completions: generateCompletions([
       'x', '-', 'x', '-', '-', 'x', 'x', '-', 'x', '-', '-', 'x', '-', 'x', 'x', '-', '-', 'x', '-', 'x', '-', 'x',
