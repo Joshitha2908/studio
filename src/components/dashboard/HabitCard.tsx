@@ -1,0 +1,92 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { Flame } from 'lucide-react';
+import type { Habit } from '@/lib/types';
+import { cn } from '@/lib/utils';
+import { Card } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  calculateCurrentStreak,
+  isHabitCompletedToday,
+} from '@/lib/habit-utils';
+
+interface HabitCardProps {
+  habit: Habit;
+  isSelected: boolean;
+  onSelect: () => void;
+  onToggle: () => void;
+}
+
+export default function HabitCard({
+  habit,
+  isSelected,
+  onSelect,
+  onToggle,
+}: HabitCardProps) {
+  const isCompleted = isHabitCompletedToday(habit);
+  const streak = calculateCurrentStreak(habit);
+
+  return (
+    <motion.div
+      layout
+      transition={{ type: 'spring', stiffness: 600, damping: 30 }}
+    >
+      <Card
+        onClick={onSelect}
+        className={cn(
+          'cursor-pointer p-4 transition-all duration-200 ease-in-out',
+          isSelected
+            ? 'border-primary bg-primary/10 shadow-md'
+            : 'hover:bg-card hover:shadow-sm'
+        )}
+      >
+        <div className="flex items-center gap-4">
+          <motion.div
+            animate={{ scale: isCompleted ? 1.2 : 1 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 10 }}
+          >
+            <Checkbox
+              id={`habit-${habit.id}`}
+              checked={isCompleted}
+              onCheckedChange={(e) => {
+                e.stopPropagation();
+                onToggle();
+              }}
+              className="h-6 w-6 rounded-md"
+              aria-label={`Mark ${habit.name} as completed`}
+            />
+          </motion.div>
+
+          <div className="flex-1">
+            <p
+              className={cn(
+                'font-semibold',
+                isCompleted && 'text-muted-foreground line-through'
+              )}
+            >
+              {habit.name}
+            </p>
+            <p className="text-sm text-muted-foreground">{habit.description}</p>
+          </div>
+          <div className="flex items-center gap-1 text-muted-foreground">
+            <Flame
+              className={cn(
+                'h-5 w-5',
+                streak > 0 ? 'text-amber-500' : 'text-muted-foreground'
+              )}
+            />
+            <span
+              className={cn(
+                'text-sm font-medium',
+                streak > 0 ? 'text-amber-600' : 'text-muted-foreground'
+              )}
+            >
+              {streak}
+            </span>
+          </div>
+        </div>
+      </Card>
+    </motion.div>
+  );
+}

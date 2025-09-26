@@ -1,0 +1,35 @@
+import { motion } from 'framer-motion';
+import type { Habit } from '@/lib/types';
+import CalendarHeatmap from './CalendarHeatmap';
+import WeeklySummaryChart from './WeeklySummaryChart';
+import { AiInsights } from './ai/AiInsights';
+
+interface DetailsPaneProps {
+  habit: Habit;
+}
+
+export function DetailsPane({ habit }: DetailsPaneProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.3 }}
+      className="space-y-6"
+    >
+      <div>
+        <h2 className="font-headline text-2xl font-bold tracking-tight">
+          {habit.name}
+        </h2>
+        <p className="text-muted-foreground">{habit.description}</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <CalendarHeatmap habit={habit} />
+        <WeeklySummaryChart habit={habit} />
+      </div>
+
+      <AiInsights habit={habit} />
+    </motion.div>
+  );
+}
