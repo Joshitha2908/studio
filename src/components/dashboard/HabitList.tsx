@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/popover';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '../ui/scroll-area';
 
 interface HabitListProps {
   habits: Habit[];
@@ -32,10 +33,10 @@ export default function HabitList({
   onAddHabit,
 }: HabitListProps) {
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col space-y-3 flex-grow">
       <div className="flex items-center justify-between px-2">
         <h2 className="font-headline text-lg font-semibold tracking-tight">
-          Habits
+          Today's Habits
         </h2>
         <AddHabitDialog onAddHabit={onAddHabit} />
       </div>
@@ -63,23 +64,25 @@ export default function HabitList({
           </PopoverContent>
         </Popover>
       </div>
-      <div className="space-y-2">
-        {habits.length === 0 && (
-          <div className="p-4 text-center text-sm text-muted-foreground">
-            No habits yet. Add one to get started!
-          </div>
-        )}
-        {habits.map((habit) => (
-          <HabitCard
-            key={habit.id}
-            habit={habit}
-            isSelected={selectedHabitId === habit.id}
-            onSelect={() => onSelectHabit(habit.id)}
-            onToggle={() => onToggleHabit(habit.id, selectedDate)}
-            selectedDate={selectedDate}
-          />
-        ))}
-      </div>
+      <ScrollArea className="flex-grow">
+        <div className="space-y-2 pr-2">
+          {habits.length === 0 && (
+            <div className="p-4 text-center text-sm text-muted-foreground">
+              No habits yet. Add one to get started!
+            </div>
+          )}
+          {habits.map((habit) => (
+            <HabitCard
+              key={habit.id}
+              habit={habit}
+              isSelected={selectedHabitId === habit.id}
+              onSelect={() => onSelectHabit(habit.id)}
+              onToggle={() => onToggleHabit(habit.id, selectedDate)}
+              selectedDate={selectedDate}
+            />
+          ))}
+        </div>
+      </ScrollArea>
     </div>
   );
 }

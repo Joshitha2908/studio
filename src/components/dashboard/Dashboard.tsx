@@ -9,6 +9,7 @@ import HabitList from './HabitList';
 import { DetailsPane } from './DetailsPane';
 import { AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
+import DailyProgress from './DailyProgress';
 
 export function Dashboard() {
   const [habits, setHabits] = useState<Habit[]>(initialHabits);
@@ -81,7 +82,8 @@ export function Dashboard() {
     <div className="flex h-screen w-full flex-col bg-background text-foreground">
       <Header />
       <main className="flex flex-1 overflow-hidden">
-        <div className="w-full max-w-md border-r border-border/50 p-4 lg:p-6">
+        <div className="w-full max-w-md border-r border-border/50 p-4 lg:p-6 flex flex-col gap-4">
+          <DailyProgress habits={habits} selectedDate={selectedDate} />
           <HabitList
             habits={habits}
             selectedHabitId={selectedHabitId}

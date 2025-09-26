@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
 import type { Habit } from '@/lib/types';
 import CalendarHeatmap from './CalendarHeatmap';
-import WeeklySummaryChart from './WeeklySummaryChart';
 import { AiInsights } from './ai/AiInsights';
 import HabitSettings from './HabitSettings';
+import WeeklySummaryChart from './WeeklySummaryChart';
 
 interface DetailsPaneProps {
   habit: Habit;
