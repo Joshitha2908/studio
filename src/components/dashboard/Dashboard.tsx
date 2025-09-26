@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { initialHabits } from '@/lib/data';
 import type { Habit } from '@/lib/types';
 import { isSameDay, startOfDay } from 'date-fns';
@@ -8,12 +8,27 @@ import Header from './Header';
 import HabitList from './HabitList';
 import { DetailsPane } from './DetailsPane';
 import { AnimatePresence } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 
 export function Dashboard() {
   const [habits, setHabits] = useState<Habit[]>(initialHabits);
-  const [selectedHabitId, setSelectedHabitId] = useState<string | null>(
-    initialHabits[0]?.id ?? null
-  );
+  const [selectedHabitId, setSelectedHabitId] = useState<string | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    // In a real app, you'd check for a valid session
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    if (!isLoggedIn) {
+      router.push('/login');
+    }
+  }, [router]);
+
+  useEffect(() => {
+    if (habits.length > 0 && !selectedHabitId) {
+      setSelectedHabitId(habits[0].id);
+    }
+  }, [habits, selectedHabitId]);
+
 
   const handleToggleHabit = (habitId: string, date: Date) => {
     setHabits((prevHabits) =>
@@ -85,7 +100,7 @@ export function Dashboard() {
             ) : (
               <div className="flex h-full items-center justify-center">
                 <div className="text-center">
-                  <h2 className="text-xl font-semibold">Welcome to Habitual</h2>
+                  <h2 className="text-xl font-semibold">Welcome to Habitat</h2>
                   <p className="text-muted-foreground">
                     Select a habit to see its details or add a new one to begin.
                   </p>

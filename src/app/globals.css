@@ -4,55 +4,55 @@
 
 @layer base {
   :root {
-    --background: 180 67% 92.2%;
+    --background: 260 80% 98%;
     --foreground: 224 71.4% 4.1%;
     --card: 0 0% 100%;
     --card-foreground: 224 71.4% 4.1%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
-    --primary: 180 100% 25.1%;
-    --primary-foreground: 180 100% 95%;
+    --primary: 260 80% 60%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 220 14.3% 95.9%;
     --secondary-foreground: 220 8.9% 10%;
     --muted: 220 14.3% 95.9%;
     --muted-foreground: 220 8.9% 46.1%;
-    --accent: 240 66.7% 94.1%;
-    --accent-foreground: 240 5.9% 10%;
+    --accent: 300 85% 65%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 180 100% 25.1%;
+    --ring: 260 80% 60%;
     --radius: 0.5rem;
-    --chart-1: 180 100% 25.1%;
-    --chart-2: 240 60% 70%;
+    --chart-1: 260 80% 60%;
+    --chart-2: 300 85% 75%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
   }
 
   .dark {
-    --background: 180 30% 8%;
+    --background: 260 30% 10%;
     --foreground: 180 10% 95%;
-    --card: 180 30% 12%;
+    --card: 260 30% 15%;
     --card-foreground: 180 10% 95%;
-    --popover: 180 30% 12%;
+    --popover: 260 30% 15%;
     --popover-foreground: 180 10% 95%;
-    --primary: 180 80% 40%;
-    --primary-foreground: 180 100% 95%;
+    --primary: 260 80% 65%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 180 20% 15%;
     --secondary-foreground: 180 10% 95%;
     --muted: 180 20% 15%;
     --muted-foreground: 180 10% 60%;
-    --accent: 240 30% 30%;
-    --accent-foreground: 240 10% 95%;
+    --accent: 300 85% 65%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 20% 98%;
     --border: 180 20% 20%;
     --input: 180 20% 20%;
-    --ring: 180 80% 40%;
-    --chart-1: 180 80% 40%;
-    --chart-2: 240 40% 50%;
+    --ring: 260 80% 65%;
+    --chart-1: 260 80% 65%;
+    --chart-2: 300 85% 75%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;

@@ -10,12 +10,21 @@ import {
   calculateCurrentStreak,
   isHabitCompletedToday,
 } from '@/lib/habit-utils';
+import { format } from 'date-fns';
 
 interface HabitCardProps {
   habit: Habit;
   isSelected: boolean;
   onSelect: () => void;
   onToggle: () => void;
+}
+
+function formatReminderTime(timeString: string): string {
+  if (!timeString) return '';
+  const [hours, minutes] = timeString.split(':');
+  const date = new Date();
+  date.setHours(parseInt(hours), parseInt(minutes));
+  return format(date, 'p');
 }
 
 export default function HabitCard({
@@ -76,7 +85,7 @@ export default function HabitCard({
               {habit.reminderTime && (
                 <div className="flex items-center gap-1">
                   <AlarmClock className="h-4 w-4" />
-                  <span>{habit.reminderTime}</span>
+                  <span>{formatReminderTime(habit.reminderTime)}</span>
                 </div>
               )}
             </div>
