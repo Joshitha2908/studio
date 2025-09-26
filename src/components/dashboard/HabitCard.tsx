@@ -8,7 +8,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
   calculateCurrentStreak,
-  isHabitCompletedToday,
+  isHabitCompletedOnDate,
 } from '@/lib/habit-utils';
 import { format } from 'date-fns';
 
@@ -17,6 +17,7 @@ interface HabitCardProps {
   isSelected: boolean;
   onSelect: () => void;
   onToggle: () => void;
+  selectedDate: Date;
 }
 
 function formatReminderTime(timeString: string): string {
@@ -32,8 +33,9 @@ export default function HabitCard({
   isSelected,
   onSelect,
   onToggle,
+  selectedDate,
 }: HabitCardProps) {
-  const isCompleted = isHabitCompletedToday(habit);
+  const isCompleted = isHabitCompletedOnDate(habit, selectedDate);
   const streak = calculateCurrentStreak(habit);
 
   return (

@@ -1,7 +1,7 @@
 import { Habit } from './types';
 import { differenceInCalendarDays, isSameDay, startOfDay, subDays, isBefore } from 'date-fns';
 
-export const isHabitCompletedToday = (habit: Habit, date: Date = new Date()): boolean => {
+export const isHabitCompletedOnDate = (habit: Habit, date: Date): boolean => {
   return habit.completions.some(completionDate => isSameDay(completionDate, date));
 };
 
@@ -22,7 +22,7 @@ export const calculateCurrentStreak = (habit: Habit): number => {
         const reminderDateTime = new Date();
         reminderDateTime.setHours(hours, minutes, 0, 0);
 
-        if (isBefore(reminderDateTime, new Date()) && !isHabitCompletedToday(habit)) {
+        if (isBefore(reminderDateTime, new Date()) && !isHabitCompletedOnDate(habit, new Date())) {
              if (daysSinceLastCompletion >= 1) {
                 return 0;
              }
@@ -37,41 +37,35 @@ export const calculateCurrentStreak = (habit: Habit): number => {
     // If completed today or yesterday, calculate the streak.
     let streak = 0;
     if (daysSinceLastCompletion <= 1) {
-        streak = 1;
-        if (sortedCompletions.length > 1) {
-            for (let i = 0; i < sortedCompletions.length - 1; i++) {
-                const current = startOfDay(sortedCompletions[i]);
-                const previous = startOfDay(sortedCompletions[i + 1]);
-                if (differenceInCalendarDays(current, previous) === 1) {
-                    streak++;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
+        let lastStreakDate = startOfDay(new Date());
 
-    // if the habit was not completed today, but was completed yesterday, the streak is still valid.
-    // but the streak count should not include today.
-    if (daysSinceLastCompletion === 1 && !isHabitCompletedToday(habit, today)) {
-        // The loop already calculated the streak from yesterday backwards, which is correct.
-    } else if (isHabitCompletedToday(habit, today) && daysSinceLastCompletion > 0) {
-        // This case means it was completed today, but the last completion in the array was before today.
-        // This can happen if completions are not perfectly sorted or a new one was just added.
-        // We recalculate streak from today.
+        //if it was not completed today, the streak should start from yesterday
+        if(!isHabitCompletedOnDate(habit, lastStreakDate)){
+            lastStreakDate = subDays(lastStreakDate, 1);
+        }
+        
+        // Find the most recent completion to start counting from
+        const mostRecentCompletion = sortedCompletions.find(c => isSameDay(c, lastStreakDate));
+        if(!mostRecentCompletion){
+            return 0;
+        }
+
         streak = 1;
-        let lastStreakDate = today;
-        for (let i = 0; i < sortedCompletions.length; i++) {
-            const completionDate = startOfDay(sortedCompletions[i]);
-            if(isSameDay(completionDate, subDays(lastStreakDate, 1))) {
+        
+        let consecutive = true;
+        let currentDate = lastStreakDate;
+        
+        //from the day before the last streak date, check for completions
+        for (let i = 1; i < sortedCompletions.length + 1; i++) {
+            const nextDayToCheck = subDays(currentDate, 1);
+            const completionExists = sortedCompletions.some(c => isSameDay(c, nextDayToCheck));
+            
+            if(completionExists){
                 streak++;
-                lastStreakDate = completionDate;
-            } else if (!isSameDay(completionDate, lastStreakDate)) {
-                 // a gap in dates that is not the next consecutive day
-                 // but also not the same day (for multiple completions in a day)
-                 if(differenceInCalendarDays(lastStreakDate, completionDate) > 1) {
-                    break;
-                 }
+                currentDate = nextDayToCheck;
+            } else {
+                consecutive = false;
+                break;
             }
         }
     }
@@ -111,7 +105,7 @@ export const getCompletionsForLastN_Days = (habit: Habit, days: number): { date:
 
     for (let i = days - 1; i >= 0; i--) {
         const date = subDays(today, i);
-        const completed = isHabitCompletedToday(habit, date) ? 1 : 0;
+        const completed = isHabitCompletedOnDate(habit, date) ? 1 : 0;
         data.push({
             date: date.toLocaleDateString('en-US', { weekday: 'short' }),
             completed
@@ -120,3 +114,10 @@ export const getCompletionsForLastN_Days = (habit: Habit, days: number): { date:
 
     return data;
 }
+
+// Previous isHabitCompletedToday function is renamed to isHabitCompletedOnDate
+// to be more specific. Let's keep a compatible one for other components
+// if they haven't been updated yet.
+export const isHabitCompletedToday = (habit: Habit, date: Date = new Date()): boolean => {
+  return isHabitCompletedOnDate(habit, date);
+};

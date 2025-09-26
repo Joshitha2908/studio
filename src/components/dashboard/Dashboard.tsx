@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation';
 export function Dashboard() {
   const [habits, setHabits] = useState<Habit[]>(initialHabits);
   const [selectedHabitId, setSelectedHabitId] = useState<string | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date>(startOfDay(new Date()));
   const router = useRouter();
 
   useEffect(() => {
@@ -35,9 +36,9 @@ export function Dashboard() {
       prevHabits.map((habit) => {
         if (habit.id === habitId) {
           const completions = habit.completions;
-          const today = startOfDay(date);
+          const dayToToggle = startOfDay(date);
           const completionIndex = completions.findIndex((compDate) =>
-            isSameDay(compDate, today)
+            isSameDay(compDate, dayToToggle)
           );
 
           if (completionIndex > -1) {
@@ -47,7 +48,7 @@ export function Dashboard() {
             return { ...habit, completions: newCompletions };
           } else {
             // Add completion
-            return { ...habit, completions: [...completions, today] };
+            return { ...habit, completions: [...completions, dayToToggle] };
           }
         }
         return habit;
@@ -84,6 +85,8 @@ export function Dashboard() {
           <HabitList
             habits={habits}
             selectedHabitId={selectedHabitId}
+            selectedDate={selectedDate}
+            onDateChange={setSelectedDate}
             onSelectHabit={setSelectedHabitId}
             onToggleHabit={handleToggleHabit}
             onAddHabit={handleAddHabit}
