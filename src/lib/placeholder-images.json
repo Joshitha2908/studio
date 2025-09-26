@@ -2,45 +2,45 @@
   "placeholderImages": [
     {
       "habitId": "habit-1",
-      "src": "https://picsum.photos/seed/water/600/400",
-      "alt": "A glass of water",
-      "hint": "water glass"
+      "src": "https://picsum.photos/seed/fresh-water/600/400",
+      "alt": "A refreshing glass of water with a lemon slice.",
+      "hint": "water lemon"
     },
     {
       "habitId": "habit-2",
-      "src": "https://picsum.photos/seed/skill/600/400",
-      "alt": "Person learning a new skill",
-      "hint": "learning skill"
+      "src": "https://picsum.photos/seed/pottery-skill/600/400",
+      "alt": "Hands shaping clay on a pottery wheel.",
+      "hint": "pottery hands"
     },
     {
       "habitId": "habit-3",
-      "src": "https://picsum.photos/seed/gym/600/400",
-      "alt": "Gym workout",
-      "hint": "gym fitness"
+      "src": "https://picsum.photos/seed/weight-lifting/600/400",
+      "alt": "A person lifting weights in a modern gym.",
+      "hint": "lifting weights"
     },
     {
       "habitId": "habit-4",
-      "src": "https://picsum.photos/seed/exercise/600/400",
-      "alt": "Person exercising outdoors",
-      "hint": "exercise running"
+      "src": "https://picsum.photos/seed/morning-run/600/400",
+      "alt": "A person running on a trail during sunrise.",
+      "hint": "running sunrise"
     },
     {
       "habitId": "habit-5",
-      "src": "https://picsum.photos/seed/meditation/600/400",
-      "alt": "Person meditating",
-      "hint": "meditation yoga"
+      "src": "https://picsum.photos/seed/zen-garden/600/400",
+      "alt": "A peaceful zen garden with stacked stones.",
+      "hint": "zen garden"
     },
     {
       "habitId": "habit-6",
-      "src": "https://picsum.photos/seed/reading/600/400",
-      "alt": "Person reading a book",
-      "hint": "reading book"
+      "src": "https://picsum.photos/seed/open-book/600/400",
+      "alt": "An open book with a cup of coffee.",
+      "hint": "book coffee"
     },
     {
       "habitId": "habit-7",
-      "src": "https://picsum.photos/seed/coding/600/400",
-      "alt": "Laptop with code on screen",
-      "hint": "coding programming"
+      "src": "https://picsum.photos/seed/developer-desk/600/400",
+      "alt": "A clean developer desk with a laptop and code.",
+      "hint": "desk code"
     }
   ]
 }
