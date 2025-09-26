@@ -39,7 +39,7 @@
     },
     {
       "habitId": "habit-7",
-      "src": "https://picsum.photos/seed/programming/600/400",
+      "src": "https://picsum.photos/seed/code/600/400",
       "alt": "A monitor with lines of colorful code.",
       "hint": "programming code"
     }
