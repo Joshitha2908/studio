@@ -2,45 +2,45 @@
   "placeholderImages": [
     {
       "habitId": "habit-1",
-      "src": "https://picsum.photos/seed/fresh-water/600/400",
-      "alt": "A refreshing glass of water with a lemon slice.",
-      "hint": "water lemon"
+      "src": "https://picsum.photos/seed/h2o-goal/600/400",
+      "alt": "A clear glass of water with ice.",
+      "hint": "glass water"
     },
     {
       "habitId": "habit-2",
-      "src": "https://picsum.photos/seed/pottery-skill/600/400",
-      "alt": "Hands shaping clay on a pottery wheel.",
-      "hint": "pottery hands"
+      "src": "https://picsum.photos/seed/learning-piano/600/400",
+      "alt": "Hands playing a piano, learning a new skill.",
+      "hint": "piano hands"
     },
     {
       "habitId": "habit-3",
-      "src": "https://picsum.photos/seed/weight-lifting/600/400",
-      "alt": "A person lifting weights in a modern gym.",
-      "hint": "lifting weights"
+      "src": "https://picsum.photos/seed/gym-motivation/600/400",
+      "alt": "Dumbbells resting on a gym floor.",
+      "hint": "gym dumbbell"
     },
     {
       "habitId": "habit-4",
-      "src": "https://picsum.photos/seed/morning-run/600/400",
-      "alt": "A person running on a trail during sunrise.",
-      "hint": "running sunrise"
+      "src": "https://picsum.photos/seed/scenic-jog/600/400",
+      "alt": "A person jogging on a path through a park.",
+      "hint": "jogging park"
     },
     {
       "habitId": "habit-5",
-      "src": "https://picsum.photos/seed/zen-garden/600/400",
-      "alt": "A peaceful zen garden with stacked stones.",
-      "hint": "zen garden"
+      "src": "https://picsum.photos/seed/peaceful-meditation/600/400",
+      "alt": "A person meditating peacefully by a window.",
+      "hint": "meditating window"
     },
     {
       "habitId": "habit-6",
-      "src": "https://picsum.photos/seed/open-book/600/400",
-      "alt": "An open book with a cup of coffee.",
-      "hint": "book coffee"
+      "src": "https://picsum.photos/seed/reading-nook/600/400",
+      "alt": "A comfortable chair with a book and a blanket.",
+      "hint": "reading chair"
     },
     {
       "habitId": "habit-7",
-      "src": "https://picsum.photos/seed/developer-desk/600/400",
-      "alt": "A clean developer desk with a laptop and code.",
-      "hint": "desk code"
+      "src": "https://picsum.photos/seed/coding-screen/600/400",
+      "alt": "A close-up of a computer screen with lines of code.",
+      "hint": "code screen"
     }
   ]
 }
