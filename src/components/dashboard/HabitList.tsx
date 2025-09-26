@@ -64,8 +64,8 @@ export default function HabitList({
           </PopoverContent>
         </Popover>
       </div>
-      <ScrollArea className="flex-1">
-        <div className="space-y-2 pr-2">
+      <ScrollArea className="flex-1 pr-2">
+        <div className="space-y-2">
           {habits.length === 0 && (
             <div className="p-4 text-center text-sm text-muted-foreground">
               No habits yet. Add one to get started!
