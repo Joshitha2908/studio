@@ -48,6 +48,16 @@ export function Dashboard() {
     );
   };
 
+  const handleAddHabit = (newHabit: Omit<Habit, 'id' | 'completions'>) => {
+    const habitWithId: Habit = {
+      ...newHabit,
+      id: `habit-${Date.now()}`,
+      completions: [],
+    };
+    setHabits((prev) => [habitWithId, ...prev]);
+    setSelectedHabitId(habitWithId.id);
+  };
+
   const selectedHabit =
     habits.find((habit) => habit.id === selectedHabitId) ?? null;
 
@@ -61,16 +71,26 @@ export function Dashboard() {
             selectedHabitId={selectedHabitId}
             onSelectHabit={setSelectedHabitId}
             onToggleHabit={handleToggleHabit}
+            onAddHabit={handleAddHabit}
           />
         </div>
         <div className="flex-1 overflow-y-auto p-4 lg:p-6">
           <AnimatePresence mode="wait">
-            {selectedHabit && (
+            {selectedHabit ? (
               <DetailsPane
                 key={selectedHabit.id}
                 habit={selectedHabit}
                 onHabitUpdate={handleHabitUpdate}
               />
+            ) : (
+              <div className="flex h-full items-center justify-center">
+                <div className="text-center">
+                  <h2 className="text-xl font-semibold">Welcome to Habitual</h2>
+                  <p className="text-muted-foreground">
+                    Select a habit to see its details or add a new one to begin.
+                  </p>
+                </div>
+              </div>
             )}
           </AnimatePresence>
         </div>

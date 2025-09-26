@@ -1,11 +1,13 @@
 import type { Habit } from '@/lib/types';
 import HabitCard from './HabitCard';
+import { AddHabitDialog } from './AddHabitDialog';
 
 interface HabitListProps {
   habits: Habit[];
   selectedHabitId: string | null;
   onSelectHabit: (id: string) => void;
   onToggleHabit: (id: string, date: Date) => void;
+  onAddHabit: (newHabit: Omit<Habit, 'id' | 'completions'>) => void;
 }
 
 export default function HabitList({
@@ -13,13 +15,22 @@ export default function HabitList({
   selectedHabitId,
   onSelectHabit,
   onToggleHabit,
+  onAddHabit,
 }: HabitListProps) {
   return (
     <div className="space-y-3">
-      <h2 className="px-2 font-headline text-lg font-semibold tracking-tight">
-        Today's Habits
-      </h2>
+      <div className="flex items-center justify-between px-2">
+        <h2 className="font-headline text-lg font-semibold tracking-tight">
+          Today's Habits
+        </h2>
+        <AddHabitDialog onAddHabit={onAddHabit} />
+      </div>
       <div className="space-y-2">
+        {habits.length === 0 && (
+          <div className="p-4 text-center text-sm text-muted-foreground">
+            No habits yet. Add one to get started!
+          </div>
+        )}
         {habits.map((habit) => (
           <HabitCard
             key={habit.id}
